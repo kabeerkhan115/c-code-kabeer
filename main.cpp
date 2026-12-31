@@ -21,7 +21,28 @@ void displayAll() {
     }
 }
 
+void searchByRoll(int roll) {
+    for (const Student& student : students) {
+        if (student.roll == roll) {
+            cout << "Student found: " << student.roll << " "
+                 << student.name << " " << student.marks << endl;
+            return;
+        }
+    }
+
+    cout << "Student with roll number " << roll << " not found." << endl;
+}
+
 int main() {
     displayAll();
+
+    int roll;
+    cout << "Enter roll number to search: ";
+    if (!(cin >> roll)) {
+        cerr << "Invalid roll number." << endl;
+        return 1;
+    }
+
+    searchByRoll(roll);
     return 0;
 }
